@@ -110,16 +110,19 @@ def _mood_rows(body):
 
 def topic(db, web, topic, measure):
     """How much of the world's news covers a topic each day, or how positive it sounds. From GDELT."""
+    name = f"news {measure}: {topic}"
     phrase = f'"{topic}"' if " " in topic else topic
     today = datetime.now(timezone.utc)
+    newest = db.execute("SELECT MAX(date) FROM series WHERE name = ?", (name,)).fetchone()[0]
+    start = date.fromisoformat(newest) - timedelta(days=60) if newest else date(2017, 1, 1)
     body = web.get("https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode({
         "query": f"{phrase} sourcelang:english", "mode": MEASURES[measure], "format": "csv",
-        "startdatetime": "20170101000000", "enddatetime": today.strftime("%Y%m%d%H%M%S")}))
+        "startdatetime": start.strftime("%Y%m%d000000"), "enddatetime": today.strftime("%Y%m%d%H%M%S")}))
     text = body.decode("utf-8-sig", "replace")
     if not text.startswith("Date,"):
         raise ValueError(f"GDELT said: {text.strip()[:100]}")
     rows = [(line["Date"][:10], float(line["Value"])) for line in csv.DictReader(io.StringIO(text))
             if line["Date"][:10] < today.date().isoformat()]  # today isn't over yet
-    if len(rows) < 1000:
+    if len(rows) < (30 if newest else 1000):
         raise ValueError(f"GDELT sent only {len(rows)} days")
-    return save_series(db, f"news {measure}: {topic}", rows)
+    return save_series(db, name, rows)

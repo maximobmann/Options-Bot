@@ -48,4 +48,5 @@ Prices, data plans and broker rules quoted in the chat have not been rechecked.
 - Old headlines scored by a local model are suspect: it may already know what happened next.
 - Policy uncertainty, the news mood score and the topic history can be revised after the fact.
 - Cboe's smaller fear indexes have some impossible one-day values, such as VXD on 2021-07-13 and VXEEM on 2021-04-22. They are stored as published and need cleaning before training.
-- `VXSLV` has a gap of several years ending in May 2025, and `PUT` is sparse before 2007.
+- `VXSLV` has a gap from February 2022 to May 2025, and `PUT` is sparse before 2007.
+- Cboe's terms for using its free index files to train a personal model are unclear. Its 2026 AI notice (C2026013000) is addressed to firms that license its data. Worth asking Cboe before training.

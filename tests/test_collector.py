@@ -168,6 +168,15 @@ class News(unittest.TestCase):
         with self.assertRaises(ValueError):
             news.topic(self.db, FakeWeb(b"Please limit requests"), "war", "volume")
 
+    def test_topic_asks_only_for_recent_days_once_it_has_history(self):
+        today = datetime.now(UTC).date()
+        days = lambda n: "Date,Series,Value\n" + "".join(f"{today - timedelta(days=i)},Tone,-1.5\n" for i in range(n, 0, -1))
+        first, later = FakeWeb(days(1200).encode()), FakeWeb(days(60).encode())
+        news.topic(self.db, first, "war", "tone")
+        news.topic(self.db, later, "war", "tone")
+        self.assertIn("startdatetime=20170101000000", first.asked[0])
+        self.assertIn(f"startdatetime={today - timedelta(days=61):%Y%m%d}000000", later.asked[0])
+
 
 class Reader(unittest.TestCase):
     def setUp(self):

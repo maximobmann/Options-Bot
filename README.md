@@ -39,7 +39,11 @@ Edit `settings.toml` to change any of this.
 
 - Everything is stored in `data/market.db` on your PC. It is never uploaded.
 - The prices come from a Yahoo address that isn't officially supported, so it could stop working one day.
-- It doesn't collect prices of individual options yet.
+- Cboe's website terms allow downloads for personal, non-commercial use, and restrict storing the data or
+  building things from it beyond that. Don't share or sell the data or a model trained on it, and ask
+  Cboe (marketdata@cboe.com) if you want to be sure your use is fine.
+- It doesn't collect prices of individual options yet. Cboe bans automatic downloads of its options quotes,
+  so those need another source, such as a free Alpaca account.
 - It needs Python 3.13 and nothing else. The headline scores also need Ollama with `qwen3.8:27b`.
 
 ## For developers
