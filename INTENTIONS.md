@@ -1,8 +1,9 @@
 # What this project is for
 
-Claude's reading of the chats in `chat-history/`. Covers part 1 so far. Correct anything that's wrong.
+Claude's reading of the chats in `chat-history/` (part 1 so far) and of what the owner has said since.
+Correct anything that's wrong.
 
-**Status: planning only. No bot code has been written.**
+**Status, 2026-12-14: the data collector is built. No AI has been trained and nothing can trade.**
 
 ## Goal
 
@@ -17,11 +18,16 @@ An options trading bot that uses machine learning to learn from market trends, c
 - **Control:** approving each trade is fine for now.
 - **Python:** not very comfortable with it, so the bot must be usable without touching code.
 - **Pace:** asked for answers and a layout before anything gets created.
+- **Order of work:** train the bot and the AI a lot before any trading.
+- **Data:** wants something that collects it continuously, to feed the AI.
 
 ## What Claude proposed (not yet confirmed by the owner)
 
-- Collect data and news around the clock, retrain nightly, and trade in market hours, instead of training nonstop.
-- A local model in LM Studio scores the news; a separate model predicts direction and whether the move will be bigger or smaller than options prices imply, about 2 weeks ahead.
+- Retrain nightly and trade in market hours, instead of training nonstop.
+- A local model scores the news; a separate model predicts direction and whether the move will be bigger or smaller than options prices imply, about 2 weeks ahead. The local model is Qwen in Ollama, which was already installed, instead of LM Studio.
+- Train on 14 markets that have a free fear index, not only SPY and QQQ, so there are more examples to learn from.
+- Train without news first, then add news and keep it only if predictions improve.
+- Keep the most recent stretch of data hidden as a final exam.
 - Defined-risk spreads only, starting with SPY and QQQ. No trade when the model isn't confident.
 - Paper trading first, for 2-3 months. Real money needs two separate switches.
 - Loss limits, position limits, a `STOP` file kill switch, and a trade journal.
@@ -33,6 +39,13 @@ Prices, data plans and broker rules quoted in the chat have not been rechecked.
 
 ## Open questions
 
-1. Is the proposed layout approved, and should Phases 0 and 1 (setup and data) be built?
-2. Is nightly retraining acceptable in place of 24/7 training?
-3. Should approval mode eventually give way to fully automatic trading?
+1. Is nightly retraining acceptable in place of 24/7 training?
+2. Should approval mode eventually give way to fully automatic trading?
+
+## Notes for training
+
+- `first_seen` in the database is when this PC first had a row. Rows downloaded as history carry the download date, so they can't show what was known at the time.
+- Old headlines scored by a local model are suspect: it may already know what happened next.
+- Policy uncertainty, the news mood score and the topic history can be revised after the fact.
+- Cboe's smaller fear indexes have some impossible one-day values, such as VXD on 2021-07-13 and VXEEM on 2021-04-22. They are stored as published and need cleaning before training.
+- `VXSLV` has a gap of several years ending in May 2025, and `PUT` is sparse before 2007.

@@ -1,3 +1,8 @@
 # Private keys: this repo is public
 .env
 .env.*
+
+# Collected data stays on this PC
+data/
+
+__pycache__/

@@ -1,0 +1,62 @@
+# What the collector gathers. After changing anything: save, run stop.bat, then collect.bat.
+
+[prices]
+# Daily prices from Yahoo. The first 14 each have a matching fear index below.
+symbols = [
+    "SPY", "QQQ", "IWM", "DIA", "GLD", "USO", "EEM", "SLV", "TLT",
+    "AAPL", "AMZN", "GOOGL", "GS", "IBM",
+    "HYG", "UUP",
+    "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY",
+]
+
+[options]
+# Daily history from Cboe.
+symbols = [
+    # How big a move options prices expect, one index per market, in the same order as above
+    "VIX", "VXN", "RVX", "VXD", "GVZ", "OVX", "VXEEM", "VXSLV", "VXTLT",
+    "VXAPL", "VXAZN", "VXGOG", "VXGS", "VXIBM",
+    # The same for the S&P 500 over 9 days, 3 months, 6 months and 1 year
+    "VIX9D", "VIX3M", "VIX6M", "VIX1Y",
+    # Other fear measures: demand for crash protection, how jumpy the VIX is, stocks moving together
+    "SKEW", "VVIX", "COR1M",
+    # Results of simple options strategies on the S&P 500: the rules the AI has to beat
+    "PUT", "BXM", "CNDR", "BFLY", "SPX",
+]
+
+[economy]
+# Daily numbers from FRED, the St. Louis Fed's free database.
+DGS3MO = "3-month Treasury yield"
+DGS2 = "2-year Treasury yield"
+DGS10 = "10-year Treasury yield"
+BAA10Y = "Extra yield on riskier company bonds"
+USEPUINDXD = "Economic policy uncertainty, counted from newspapers"
+
+[news]
+check_every_minutes = 15
+# How much the world's news covers each topic, and how positive it sounds, from GDELT (since 2017)
+topics = ["stock market", "recession", "inflation", "federal reserve", "tariffs", "war"]
+
+[news.feeds]
+"CNBC Top News" = "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"
+"CNBC Finance" = "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
+"CNBC Economy" = "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"
+"CNBC Earnings" = "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135"
+"CNBC Politics" = "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113"
+"CNBC World" = "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"
+"MarketWatch Top Stories" = "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+"MarketWatch Bulletins" = "https://feeds.content.dowjones.io/public/rss/mw_bulletins"
+"WSJ Markets" = "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"
+"WSJ Economy" = "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed"
+"NYT Business" = "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
+"NYT Economy" = "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml"
+"BBC Business" = "https://feeds.bbci.co.uk/news/business/rss.xml"
+"BBC World" = "https://feeds.bbci.co.uk/news/world/rss.xml"
+"Guardian Business" = "https://www.theguardian.com/us/business/rss"
+"Yahoo Finance SPY" = "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SPY&region=US&lang=en-US"
+"Seeking Alpha" = "https://seekingalpha.com/market_currents.xml"
+"Federal Reserve" = "https://www.federalreserve.gov/feeds/press_all.xml"
+
+[reader]
+# The local AI that scores headlines. It only runs when nobody has touched the PC for this long.
+model = "qwen3.8:27b"
+idle_minutes = 10
